@@ -1,0 +1,35 @@
+@if(editStatus()) {
+<form #myForm="ngForm" name="edit" (ngSubmit)="editNote()" class=" flex flex-col p-10 gap-4">
+
+    <label name="title">Edit new note</label>
+    <input name="title" type="text" class="border-2 border-black" placeholder="Title" [(ngModel)]="newTitle" [value]="newTitle()">
+    <input name="'content" type="text" class="border-2 border-black" placeholder="Content"  [(ngModel)]="newContent" [value]="newContent()">
+    <button type="submit" class="border-2 border-black bg-green-500 text-white hover:bg-green-400 focus:outline-2 focus:outline-green-700 active:bg-green-600" (click)="changeEditState(!editStatus)">Edit Note</button>
+    <button type="reset" class="border-2 border-black bg-gray-500 text-white hover:bg-gray-400 focus:outline-2 focus:outline-gray-700 active:bg-gray-600" (click)="cancelEditFn()">Cancel Edit</button>
+
+</form>
+} @else {
+  <form #myForm="ngForm" name="add" (ngSubmit)="createNote()" class=" flex flex-col p-10 gap-4">
+
+    <label name="title">Add new note</label>
+    <input name="title" type="text" class="border-2 border-black" placeholder="Title" [(ngModel)]="newTitle">
+    @if(emptyTitle()) {
+      <p class="text-red-500">Title cannot be empty</p>
+    }
+    <input name="'content" type="text" class="border-2 border-black" placeholder="Content"  [(ngModel)]="newContent">
+    @if(emptyContent()) {
+      <p class="text-red-500">Content cannot be empty</p>
+    }
+    <button type="submit" class="border-2 border-black bg-green-500 text-white hover:bg-green-400 focus:outline-2 focus:outline-green-700 active:bg-green-600">Add Note</button>
+
+
+</form>
+}
+
+<main class="p-6 flex flex-col gap-3 overflow-hidden border border-black">
+    <input type="search" class="border-1 border-black w-full" placeholder="Search" [(ngModel)]="searchValue"/>
+    <app-cards [searchTerm]="searchValue()" (editOut)="switchEdit($event)" [editStatus]="editStatus()"/>
+</main>
+
+
+
